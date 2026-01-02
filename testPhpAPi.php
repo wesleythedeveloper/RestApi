@@ -9,6 +9,9 @@ $parts=explode("/",$parsedUrl);
 $length=count($parts);
 switch($_SERVER["REQUEST_METHOD"]){
     case "POST":
+      //  echo json_encode([
+      //    "data"=>$_POST["data"]
+      //  ]);
     case "GET":
      http_response_code(200);
      echo json_encode([
@@ -24,7 +27,8 @@ switch($_SERVER["REQUEST_METHOD"]){
      ]);
      break;
 }
- $newController=new apiRouter;
- $newController->checkRequestMethod($_SERVER["REQUEST_METHOD"],$parts[$length-1]);
+$id=$parts[$length-1];
  $Database=new Database($_ENV["DB_HOST"],$_ENV["DB_NAME"],$_ENV["DB_USER"],$_ENV["DB_PASS"]);
- $Database->getConnection();
+  $taskGateway= new taskGateway($Database);
+   $newController=new taskController($taskGateway);
+   $newController->checkRequestMethod($_SERVER["REQUEST_METHOD"],$parts[$length-1]);
